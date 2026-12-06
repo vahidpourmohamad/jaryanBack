@@ -189,7 +189,7 @@ async function bootstrap() {
         return false;
       }
     } catch (error) {
-      logger.error(`❌ Database connection check failed: ${error.message }`);
+      logger.error(`❌ Database connection check failed: ${error }`);
       return false;
     }
   };
