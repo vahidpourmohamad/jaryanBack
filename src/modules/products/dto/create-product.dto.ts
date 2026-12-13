@@ -8,10 +8,14 @@ import {
   Min,
   IsBoolean,
   IsIn,
+  MaxLength,
 } from 'class-validator';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 
 export class CreateProductDto {
+  // ===========================================================================
+  // اطلاعات پایه
+  // ===========================================================================
   @ApiProperty({ description: 'نام محصول' })
   @IsString()
   name: string;
@@ -26,14 +30,73 @@ export class CreateProductDto {
   @IsString()
   sku?: string;
 
+  // ===========================================================================
+  // بارکدهای استاندارد GS1
+  // ===========================================================================
+  @ApiPropertyOptional({
+    description: 'بارکد GS1 بین‌المللی (EAN-13 / UPC-A / GTIN-14)',
+    maxLength: 14,
+  })
+  @IsOptional()
+  @IsString()
+  @MaxLength(14)
+  gs1_barcode?: string;
+
+  @ApiPropertyOptional({
+    description: 'بارکد ملی ایران (۱۳ رقمی)',
+    maxLength: 13,
+  })
+  @IsOptional()
+  @IsString()
+  @MaxLength(13)
+  national_barcode?: string;
+
+  @ApiPropertyOptional({
+    description: 'بارکد کارتن (ITF-14) — برای خرید و انبارش عمده',
+    maxLength: 14,
+  })
+  @IsOptional()
+  @IsString()
+  @MaxLength(14)
+  carton_gs1_barcode?: string;
+
+  @ApiPropertyOptional({
+    description: 'بارکد عملیاتی/داخلی (PLU ترازو یا کد داخلی)',
+  })
+  @IsOptional()
+  @IsString()
+  barcode?: string;
+
+  // ===========================================================================
+  // لینک به کاتالوگ گلوبال
+  // ===========================================================================
+  @ApiPropertyOptional({
+    description: 'شناسه محصول در کاتالوگ گلوبال (اختیاری)',
+  })
+  @IsOptional()
+  @IsUUID()
+  global_product_id?: string;
+
+  // ===========================================================================
+  // انبار و قیمت‌گذاری
+  // ===========================================================================
   @ApiPropertyOptional({
     description: 'روش قیمت‌گذاری موجودی',
-    enum: ['fifo', 'lifo', 'weighted_average'],
+    enum: ['fifo', 'lifo', 'weighted_average', 'fefo'],
     default: 'fifo',
   })
   @IsOptional()
-  @IsIn(['fifo', 'lifo', 'weighted_average'])
+  @IsIn(['fifo', 'lifo', 'weighted_average', 'fefo'])
   inventory_method?: string;
+
+  @ApiPropertyOptional({
+    description:
+      'جلوگیری از فروش کالای منقضی در POS (معمولاً برای fefo و محصولات تازه)',
+    default: false,
+  })
+  @IsOptional()
+  @IsBoolean()
+  block_sale_when_expired?: boolean;
 
   @ApiPropertyOptional({ description: 'آیا کنترل موجودی دارد؟', default: true })
   @IsOptional()
@@ -45,7 +108,10 @@ export class CreateProductDto {
   @IsUUID()
   default_warehouse_id?: string;
 
-  @ApiPropertyOptional({ description: 'کد مالیاتی کالا یا خدمات' })
+  // ===========================================================================
+  // سامانه مودیان
+  // ===========================================================================
+  @ApiPropertyOptional({ description: 'کد مالیاتی کالا یا خدمات (۱۳ رقمی)' })
   @IsOptional()
   @IsString()
   tax_product_id?: string;
@@ -55,17 +121,18 @@ export class CreateProductDto {
   @IsString()
   tax_unit_code?: string;
 
-  @ApiPropertyOptional({ description: 'نرخ مالیات بر ارزش افزوده مودیان', default: 10 })
+  @ApiPropertyOptional({
+    description: 'نرخ مالیات بر ارزش افزوده مودیان',
+    default: 10,
+  })
   @IsOptional()
   @IsNumber()
   @Min(0)
-  tax_vat_rate?: number;   // ← اضافه شد
+  tax_vat_rate?: number;
 
-  @ApiPropertyOptional({ description: 'بارکد' })
-  @IsOptional()
-  @IsString()
-  barcode?: string;
-
+  // ===========================================================================
+  // مشخصات
+  // ===========================================================================
   @ApiPropertyOptional({ description: 'واحد اندازه‌گیری' })
   @IsOptional()
   @IsString()
@@ -83,7 +150,10 @@ export class CreateProductDto {
   @Min(0)
   sale_price?: number;
 
-  @ApiPropertyOptional({ description: 'نرخ مالیات بر ارزش افزوده فروش', default: 9 })
+  @ApiPropertyOptional({
+    description: 'نرخ مالیات بر ارزش افزوده فروش',
+    default: 10,
+  })
   @IsOptional()
   @IsNumber()
   @Min(0)
@@ -142,8 +212,9 @@ export class CreateProductDto {
   @IsString()
   image_url?: string;
 
-  // ================== فیلدهای موجودی اولیه ==================
-
+  // ===========================================================================
+  // موجودی اولیه
+  // ===========================================================================
   @ApiPropertyOptional({ description: 'موجودی اولیه (تعداد)' })
   @IsOptional()
   @IsNumber()

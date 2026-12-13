@@ -300,7 +300,13 @@ export class CreateGlobalProductDto {
 
   // ===== متادیتا =====
 
-
+@ApiPropertyOptional({
+  description: 'وضعیت تأیید — معمولاً فقط با endpoint verify تغییر می‌کند',
+  default: false,
+})
+@IsOptional()
+@IsBoolean()
+is_verified?: boolean;
   @IsOptional()
   @IsObject()
   attributes?: Record<string, any>;

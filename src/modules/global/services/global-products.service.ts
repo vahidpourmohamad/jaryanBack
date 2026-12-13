@@ -7,7 +7,7 @@ import {
   ConflictException,
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Repository, DataSource, EntityManager, SelectQueryBuilder } from 'typeorm';
+import { Repository, DataSource, EntityManager, SelectQueryBuilder, Brackets } from 'typeorm';
 import { GlobalProduct } from '../entities/global-product.entity';
 import { GlobalProductPriceHistory } from '../entities/global-product-price-history.entity';
 import { CreateGlobalProductDto } from '../dto/create-global-product.dto';
@@ -285,20 +285,41 @@ export class GlobalProductsService {
   // ===========================================================================
   // SEARCH BY BARCODE
   // ===========================================================================
-  async searchByBarcode(barcode: string): Promise<GlobalProduct | null> {
-    const trimmed = barcode.trim();
-    if (!trimmed) return null;
-
-    return this.productRepo
-      .createQueryBuilder('p')
-      .leftJoinAndSelect('p.manufacturer', 'm')
-      .leftJoinAndSelect('p.category', 'c')
-      .where('p.gs1_barcode = :b', { b: trimmed })
-      .orWhere('p.national_barcode = :b', { b: trimmed })
-      .orWhere('p.carton_gs1_barcode = :b', { b: trimmed })
-      .andWhere('p.is_enabled = true')
-      .getOne();
+ async searchByBarcode(barcode: string): Promise<GlobalProduct> {
+  const trimmed = barcode?.trim();
+  if (!trimmed) {
+    throw new BadRequestException({
+      statusCode: 400,
+      code: 'BARCODE_EMPTY',
+      message: 'بارکد نمی‌تواند خالی باشد',
+    });
   }
+
+  const product = await this.productRepo
+    .createQueryBuilder('p')
+    .leftJoinAndSelect('p.manufacturer', 'm')
+    .leftJoinAndSelect('p.category', 'c')
+    .where('p.is_enabled = true')
+    .andWhere(
+      new Brackets((qb) => {
+        qb.where('p.gs1_barcode = :b', { b: trimmed })
+          .orWhere('p.national_barcode = :b', { b: trimmed })
+          .orWhere('p.carton_gs1_barcode = :b', { b: trimmed });
+      }),
+    )
+    .getOne();
+
+  if (!product) {
+    throw new NotFoundException({
+      statusCode: 404,
+      code: 'PRODUCT_NOT_FOUND',
+      message: `محصولی با بارکد «${trimmed}» یافت نشد`,
+      barcode: trimmed,
+    });
+  }
+
+  return product;
+}
 
   // ===========================================================================
   // SEARCH (متنی)

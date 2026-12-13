@@ -15,6 +15,7 @@ import {
   bigintTransformer,
   decimalTransformer,
 } from 'src/common/transformers/value-transformers';
+import { GlobalProduct } from 'src/modules/global/entities/global-product.entity';
 
 export enum InventoryMethod {
   FIFO = 'fifo',
@@ -263,7 +264,43 @@ export class Product {
     nullable: true,
   })
   notes: string;
+ /**
+   * لینک به کاتالوگ گلوبال.
+   * NULL یعنی این محصول مستقل شرکت است (خارج از کاتالوگ).
+   */
+  @Index()
+  @Column({ name: 'global_product_id', type: 'uuid', nullable: true })
+  global_product_id: string | null;
 
+  @ManyToOne(() => GlobalProduct, { nullable: true, onDelete: 'SET NULL' })
+  @JoinColumn({ name: 'global_product_id' })
+  global_product: GlobalProduct | null;
+
+  /**
+   * بارکد GS1 بین‌المللی (EAN-13 / UPC-A / GTIN-14).
+   * کپی از global_products.gs1_barcode هنگام لینک.
+   */
+  @Column({ name: 'gs1_barcode', type: 'varchar', length: 14, nullable: true })
+  gs1_barcode: string | null;
+
+  /**
+   * بارکد ملی ایران (۱۳ رقمی).
+   */
+  @Column({ name: 'national_barcode', type: 'varchar', length: 13, nullable: true })
+  national_barcode: string | null;
+
+  /**
+   * بارکد کارتن ITF-14.
+   */
+  @Column({ name: 'carton_gs1_barcode', type: 'varchar', length: 14, nullable: true })
+  carton_gs1_barcode: string | null;
+
+  /**
+   * barcode فعلی — بارکد عملیاتی/داخلی.
+   * برای سازگاری با کد قبلی حفظ شده. ممکن است PLU ترازو یا کد داخلی باشد.
+   */
+  // @Column({ type: 'text', nullable: true })
+  // barcode: string | null;   ← از قبل وجود دارد
   // ========== Relations ==========
   @ManyToOne(() => ProductCategory, { nullable: true })
   @JoinColumn({ name: 'category_id' })

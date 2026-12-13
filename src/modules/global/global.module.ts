@@ -24,6 +24,11 @@ import { GlobalManufacturersController } from './controllers/global-manufacturer
 // import { GlobalProductCategoriesController } from './controllers/global-product-categories.controller';
 import { GlobalDistributorsController } from './controllers/global-distributors.controller';
 import { GlobalDistributorProductsController } from './controllers/global-distributor-products.controller';
+import { RawProduct } from './entities/raw-product.entity';
+import { Unit } from './entities/unit.entity';
+import { Brand } from './entities/brand.entity';
+import { RawProductsController } from './controllers/raw-products.controller';
+import { RawProductsService } from './services/raw-products.service';
 
 /**
  * ماژول کاتالوگ گلوبال.
@@ -38,10 +43,15 @@ import { GlobalDistributorProductsController } from './controllers/global-distri
       GlobalProductPriceHistory,
       GlobalDistributor,
       GlobalDistributorProduct,
+      RawProduct,
+Unit,
+Brand,
+
     ]),
   ],
   controllers: [
-    GlobalProductsController,
+    RawProductsController
+,    GlobalProductsController,
     GlobalManufacturersController,
     // GlobalProductCategoriesController,
     GlobalDistributorsController,
@@ -52,6 +62,7 @@ import { GlobalDistributorProductsController } from './controllers/global-distri
     GlobalManufacturersService,
     // GlobalProductCategoriesService,
     GlobalDistributorsService,
+    RawProductsService,
     GlobalDistributorProductsService,
   ],
   exports: [
@@ -59,7 +70,7 @@ import { GlobalDistributorProductsController } from './controllers/global-distri
     GlobalManufacturersService,
     // GlobalProductCategoriesService,
     GlobalDistributorsService,
-    GlobalDistributorProductsService,
+    GlobalDistributorProductsService,RawProductsService
   ],
 })
 export class GlobalCatalogModule {}

@@ -81,6 +81,11 @@ export class CreateBankAccountDto {
   @IsBoolean()
   is_default?: boolean;
 
+  @ApiPropertyOptional({ default: true })
+  @IsOptional()
+  @IsBoolean()
+  is_enabled?: boolean;
+
   @ApiPropertyOptional()
   @IsOptional()
   @IsString()

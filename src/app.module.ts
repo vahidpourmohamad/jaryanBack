@@ -262,6 +262,11 @@ import { BiModule } from './modules/bi/bi.module';
 import { PermissionsGuard } from './common/guards/permissions.guard';
 import { EmployeeModule } from './modules/payroll/employee.module';
 import { StocktakeV2Module } from './modules/inventory/stocktake-v2.module';
+import { GlobalCatalogModule } from './modules/global/global.module';
+import { PurchaseReceiptsModule } from './modules/purchase-receipts/purchase-receipts.module';
+import { InventoryLayersModule } from './modules/inventory-layers/inventory-layers.module';
+import { InventoryWriteOffsModule } from './modules/inventory-write-offs/inventory-write-offs.module';
+import { QuickActionsModule } from './modules/quick-actions/quick-actions.module';
 
 @Module({
   imports: [
@@ -387,7 +392,10 @@ TaxModule,
     AuditModule,
     BankingModule,
     PaymentsModule,
-    StocktakeV2Module
+    StocktakeV2Module,
+    GlobalCatalogModule,
+    PurchaseReceiptsModule,
+    InventoryLayersModule,InventoryWriteOffsModule,QuickActionsModule
 
   ],
 

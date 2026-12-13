@@ -42,6 +42,9 @@ export class Warehouse {
   @Column({ name: 'is_enabled', default: true })
   is_enabled: boolean;
 
+    @Column({ name: 'is_sellable', default: true })
+  is_sellable: boolean;
+
   @Column({ nullable: true })
   notes: string;
 
@@ -51,4 +54,5 @@ export class Warehouse {
    @ManyToOne('Tafzil')
     @JoinColumn({ name: 'tafzil_id' })
     tafzil: any;
+
 }
