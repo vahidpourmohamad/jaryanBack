@@ -8,12 +8,14 @@ import { UpdateTafzilTypeDto } from '../dto/update-tafzil-type.dto';
 import { CurrentUser } from '../../../common/decorators/current-user.decorator';
 import { Roles } from '../../../common/decorators/roles.decorator';
 import { RequirePermissions } from 'src/common/decorators/permissions.decorator';
+import { DataSource } from 'typeorm';
+import { CurrentCompany } from 'src/common/decorators/company.decorator';
 
 @ApiTags('Tafzils (Analytical Dimensions)')
 @ApiBearerAuth()
 @Controller('tafzils')
 export class TafzilsController {
-  constructor(private readonly tafzilsService: TafzilsService) {}
+  constructor(private readonly tafzilsService: TafzilsService ,private dataSource: DataSource) {}
 
 
 
@@ -71,6 +73,45 @@ export class TafzilsController {
     return this.tafzilsService.updateType(id, updateDto, userId);
   }
 
+  @Get('search')
+@ApiOperation({ summary: 'جستجوی سرور در تفضیل‌های یک نوع' })
+async search(
+  
+  @Query('tafzil_type_id') tafzilTypeId: string,
+  @Query('query') query: string,
+  @Query('limit') limit = '50',
+    @CurrentCompany() companyId: string,
+) {
+  const res = await this.dataSource.query(
+    `SELECT t.id, t.code, t.name, COALESCE(t.notes,'') AS subtitle
+     FROM public.tafzils t
+     WHERE t.company_id = $1
+       AND t.tafzil_type_id = $2
+       AND t.is_enabled = true AND t.is_active = true
+       AND ($3 = '' OR t.name ILIKE '%' || $3 || '%' OR t.code ILIKE '%' || $3 || '%')
+     ORDER BY t.name
+     LIMIT $4`,
+    [companyId, tafzilTypeId, query ?? '', Math.min(200, Number(limit) || 50)],
+  );
+  return res ?? [];
+}
+
+@Get('by-code/:code')
+async findByCode(
+  @Param('code') code: string,
+   @CurrentCompany() companyId: string,
+) {
+  const res = await this.dataSource.query(
+    `SELECT t.id, t.code, t.name, COALESCE(t.notes,'') AS subtitle
+     FROM public.tafzils t
+     WHERE t.company_id = $1
+       AND t.code = $2
+       AND t.is_enabled = true
+     LIMIT 1`,
+    [companyId, code],
+  );
+  return res?.[0] ?? null;
+}
  /**
    * دریافت لیست تفصیل‌ها
    * نیاز به مجوز: account:view

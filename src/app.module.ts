@@ -267,6 +267,7 @@ import { PurchaseReceiptsModule } from './modules/purchase-receipts/purchase-rec
 import { InventoryLayersModule } from './modules/inventory-layers/inventory-layers.module';
 import { InventoryWriteOffsModule } from './modules/inventory-write-offs/inventory-write-offs.module';
 import { QuickActionsModule } from './modules/quick-actions/quick-actions.module';
+import { DiscountsModule } from './modules/discounts/discounts.module';
 
 @Module({
   imports: [
@@ -395,7 +396,7 @@ TaxModule,
     StocktakeV2Module,
     GlobalCatalogModule,
     PurchaseReceiptsModule,
-    InventoryLayersModule,InventoryWriteOffsModule,QuickActionsModule
+    InventoryLayersModule,InventoryWriteOffsModule,QuickActionsModule,DiscountsModule
 
   ],
 

@@ -14,6 +14,7 @@ export class AccountsService {
     private accountRepository: Repository<Account>,
   ) {}
 
+
   async create(createAccountDto: CreateAccountDto, companyId: string, userId: string): Promise<Account> {
     // Validate parent account if provided
     if (createAccountDto.parent_id) {
@@ -103,6 +104,7 @@ export class AccountsService {
       .getMany();
   }
 
+ 
   async getAccountTree(companyId: string): Promise<any[]> {
     const accounts = await this.findAll(companyId);
     return this.buildTree(accounts);

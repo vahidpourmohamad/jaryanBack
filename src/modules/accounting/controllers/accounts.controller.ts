@@ -7,6 +7,7 @@ import {
   Param,
   Delete,
   Query,
+  ParseUUIDPipe,
 } from '@nestjs/common';
 import {
   ApiTags,
@@ -15,6 +16,7 @@ import {
   ApiHeader,
   ApiQuery,
   ApiResponse,
+  ApiParam,
 } from '@nestjs/swagger';
 import { AccountsService } from '../services/accounts.service';
 import { CreateAccountDto } from '../dto/create-account.dto';
@@ -23,6 +25,7 @@ import { CurrentUser } from '../../../common/decorators/current-user.decorator';
 import { CurrentCompany } from '../../../common/decorators/company.decorator';
 import { Roles } from '../../../common/decorators/roles.decorator';
 import { RequirePermissions } from '../../../common/decorators/permissions.decorator';
+import { DataSource } from 'typeorm';
 
 @ApiTags('Chart of Accounts')
 @ApiBearerAuth()
@@ -33,7 +36,7 @@ import { RequirePermissions } from '../../../common/decorators/permissions.decor
 })
 @Controller('accounts')
 export class AccountsController {
-  constructor(private readonly accountsService: AccountsService) {}
+  constructor(private readonly accountsService: AccountsService,  private dataSource: DataSource) {}
 
   /**
    * ایجاد حساب جدید
@@ -102,7 +105,24 @@ export class AccountsController {
   getChart(@CurrentCompany() companyId: string) {
     return this.accountsService.getChartOfAccounts(companyId);
   }
+  
+  @Get(':accountId/tafzil-type')
+@ApiOperation({ summary: 'نوع تفضیل مورد نیاز حساب (سبک)' })
+@ApiParam({ name: 'accountId' })
+async getTafzilType(
+  @Param('accountId', new ParseUUIDPipe()) accountId: string,
+  @CurrentCompany() companyId: string,
+) {
+       const res = await this.dataSource.query(
+      `SELECT public.get_account_tafzil_type($1, $2) AS result`,
+      [companyId, accountId],
+    );
+    return res?.[0]?.result ?? {
+      success: false,
+      requires_tafzil: false,
+    };
 
+}
   /**
    * دریافت درخت حساب‌ها (سلسله‌مراتبی)
    * نیاز به مجوز: account:view
