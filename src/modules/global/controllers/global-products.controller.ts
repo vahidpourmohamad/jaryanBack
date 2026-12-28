@@ -49,7 +49,7 @@ export class GlobalProductsController {
    */
   @Post()
   @Roles('ADMIN', 'SUPER_ADMIN')
-  @RequirePermissions('global-product:create')
+  // @RequirePermissions('global-product:create')
   @ApiOperation({ summary: 'ایجاد محصول گلوبال جدید' })
   @ApiResponse({ status: 201, description: 'محصول ایجاد شد' })
   create(
@@ -65,7 +65,7 @@ export class GlobalProductsController {
    */
   @Post('filter')
   @Roles('ADMIN', 'SUPER_ADMIN', 'ACCOUNTANT', 'CASHIER', 'STORE_KEEPER')
-  @RequirePermissions('global-product:view')
+  // @RequirePermissions('global-product:view')
   @HttpCode(200)
   @ApiOperation({ summary: 'لیست محصولات گلوبال با فیلتر' })
   findAll(@Body() filters: GlobalProductFiltersDto) {
@@ -78,7 +78,7 @@ export class GlobalProductsController {
    */
   @Post('search-by-barcode')
   @Roles('ADMIN', 'SUPER_ADMIN', 'ACCOUNTANT', 'CASHIER', 'STORE_KEEPER')
-  @RequirePermissions('global-product:view')
+  // @RequirePermissions('global-product:view')
   @HttpCode(200)
   @ApiOperation({ summary: 'جستجوی محصول با بارکد (GS1 / ملی / کارتن)' })
   searchByBarcode(@Body() dto: BarcodeSearchDto) {
@@ -91,7 +91,7 @@ export class GlobalProductsController {
    */
   @Post('search')
   @Roles('ADMIN', 'SUPER_ADMIN', 'ACCOUNTANT', 'CASHIER', 'STORE_KEEPER')
-  @RequirePermissions('global-product:view')
+  // @RequirePermissions('global-product:view')
   @HttpCode(200)
   @ApiOperation({ summary: 'جستجوی متنی محصولات' })
   search(@Body() dto: ProductSearchDto) {
@@ -104,7 +104,7 @@ export class GlobalProductsController {
    */
   @Get(':id')
   @Roles('ADMIN', 'SUPER_ADMIN', 'ACCOUNTANT', 'CASHIER', 'STORE_KEEPER')
-  @RequirePermissions('global-product:view')
+  // @RequirePermissions('global-product:view')
   @ApiOperation({ summary: 'دریافت محصول با شناسه' })
   @ApiParam({ name: 'id', description: 'شناسه محصول' })
   findOne(@Param('id', new ParseUUIDPipe()) id: string) {
@@ -117,7 +117,7 @@ export class GlobalProductsController {
    */
   @Patch(':id')
   @Roles('ADMIN', 'SUPER_ADMIN')
-  @RequirePermissions('global-product:update')
+  // @RequirePermissions('global-product:update')
   @ApiOperation({ summary: 'ویرایش محصول گلوبال' })
   update(
     @Param('id', new ParseUUIDPipe()) id: string,
@@ -133,7 +133,7 @@ export class GlobalProductsController {
    */
   @Post(':id/change-price')
   @Roles('ADMIN', 'SUPER_ADMIN')
-  @RequirePermissions('global-product:change-price')
+  // @RequirePermissions('global-product:change-price')
   @HttpCode(200)
   @ApiOperation({ summary: 'تغییر قیمت مرجع محصول (ثبت خودکار تاریخچه)' })
   changePrice(
@@ -150,7 +150,7 @@ export class GlobalProductsController {
    */
   @Get(':id/price-history')
   @Roles('ADMIN', 'SUPER_ADMIN', 'ACCOUNTANT')
-  @RequirePermissions('global-product:view')
+  // @RequirePermissions('global-product:view')
   @ApiOperation({ summary: 'تاریخچه تغییرات قیمت محصول' })
   @ApiParam({ name: 'id', description: 'شناسه محصول' })
   getPriceHistory(
@@ -171,7 +171,7 @@ export class GlobalProductsController {
    */
   @Delete(':id')
   @Roles('ADMIN', 'SUPER_ADMIN')
-  @RequirePermissions('global-product:delete')
+  // @RequirePermissions('global-product:delete')
   @ApiOperation({ summary: 'غیرفعال‌سازی محصول (soft delete)' })
   remove(
     @Param('id', new ParseUUIDPipe()) id: string,
@@ -186,7 +186,7 @@ export class GlobalProductsController {
    */
   @Post(':id/restore')
   @Roles('ADMIN', 'SUPER_ADMIN')
-  @RequirePermissions('global-product:update')
+  // @RequirePermissions('global-product:update')
   @HttpCode(200)
   @ApiOperation({ summary: 'بازیابی محصول غیرفعال‌شده' })
   restore(

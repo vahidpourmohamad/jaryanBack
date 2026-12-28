@@ -34,7 +34,7 @@ export class GlobalDistributorsController {
   // ===========================================================================
   @Post()
   @Roles('SUPER_ADMIN')
-  @RequirePermissions('global-distributor:create')
+  // @RequirePermissions('global-distributor:create')
   @ApiOperation({ summary: 'ایجاد توزیع‌کننده جدید' })
   @ApiResponse({ status: 201, description: 'توزیع‌کننده ایجاد شد' })
   @ApiResponse({ status: 409, description: 'کد یا شناسه ملی تکراری' })
@@ -50,7 +50,7 @@ export class GlobalDistributorsController {
   // ===========================================================================
   @Post('filter')
   @Roles('ADMIN', 'SUPER_ADMIN', 'ACCOUNTANT', 'PURCHASER', 'CASHIER')
-  @RequirePermissions('global-distributor:view')
+  // @RequirePermissions('global-distributor:view')
   @HttpCode(HttpStatus.OK)
   @ApiOperation({ summary: 'لیست توزیع‌کنندگان با فیلتر و صفحه‌بندی' })
   findAll(@Body() filters: GlobalDistributorFiltersDto) {
@@ -62,7 +62,7 @@ export class GlobalDistributorsController {
   // ===========================================================================
   @Get('search')
   @Roles('ADMIN', 'SUPER_ADMIN', 'ACCOUNTANT', 'PURCHASER', 'CASHIER')
-  @RequirePermissions('global-distributor:view')
+  // @RequirePermissions('global-distributor:view')
   @ApiOperation({ summary: 'جستجوی سبک توزیع‌کنندگان (autocomplete)' })
   @ApiQuery({ name: 'q', required: false })
   @ApiQuery({ name: 'limit', required: false, description: 'حداکثر ۱۰۰' })
@@ -76,7 +76,7 @@ export class GlobalDistributorsController {
   // ===========================================================================
   @Get('by-code/:code')
   @Roles('ADMIN', 'SUPER_ADMIN', 'ACCOUNTANT', 'PURCHASER', 'CASHIER')
-  @RequirePermissions('global-distributor:view')
+  // @RequirePermissions('global-distributor:view')
   @ApiOperation({ summary: 'یافتن توزیع‌کننده با کد' })
   @ApiParam({ name: 'code' })
   async findByCode(@Param('code') code: string) {
@@ -89,7 +89,7 @@ export class GlobalDistributorsController {
   // ===========================================================================
   @Get(':id/stats')
   @Roles('ADMIN', 'SUPER_ADMIN', 'ACCOUNTANT', 'PURCHASER')
-  @RequirePermissions('global-distributor:view')
+  // @RequirePermissions('global-distributor:view')
   @ApiOperation({ summary: 'آمار تعداد محصولات توزیع‌کننده' })
   @ApiParam({ name: 'id' })
   getStats(@Param('id', new ParseUUIDPipe()) id: string) {
@@ -101,7 +101,7 @@ export class GlobalDistributorsController {
   // ===========================================================================
   @Get(':id')
   @Roles('ADMIN', 'SUPER_ADMIN', 'ACCOUNTANT', 'PURCHASER', 'CASHIER')
-  @RequirePermissions('global-distributor:view')
+  // @RequirePermissions('global-distributor:view')
   @ApiOperation({ summary: 'دریافت توزیع‌کننده با شناسه' })
   @ApiParam({ name: 'id' })
   @ApiResponse({ status: 404, description: 'توزیع‌کننده یافت نشد' })
@@ -114,7 +114,7 @@ export class GlobalDistributorsController {
   // ===========================================================================
   @Patch(':id')
   @Roles('SUPER_ADMIN')
-  @RequirePermissions('global-distributor:update')
+  // @RequirePermissions('global-distributor:update')
   @ApiOperation({ summary: 'ویرایش توزیع‌کننده' })
   update(
     @Param('id', new ParseUUIDPipe()) id: string,
@@ -129,7 +129,7 @@ export class GlobalDistributorsController {
   // ===========================================================================
   @Post(':id/verify')
   @Roles('SUPER_ADMIN')
-  @RequirePermissions('global-distributor:verify')
+  // @RequirePermissions('global-distributor:verify')
   @HttpCode(HttpStatus.OK)
   @ApiOperation({ summary: 'تأیید توزیع‌کننده (نمایش عمومی در سوپرمارکت‌ها)' })
   verify(
@@ -144,7 +144,7 @@ export class GlobalDistributorsController {
   // ===========================================================================
   @Delete(':id')
   @Roles('SUPER_ADMIN')
-  @RequirePermissions('global-distributor:delete')
+  // @RequirePermissions('global-distributor:delete')
   @ApiOperation({ summary: 'غیرفعال‌سازی توزیع‌کننده (soft delete)' })
   @ApiQuery({ name: 'force', required: false, type: Boolean })
   remove(
@@ -161,7 +161,7 @@ export class GlobalDistributorsController {
   // ===========================================================================
   @Post(':id/restore')
   @Roles('SUPER_ADMIN')
-  @RequirePermissions('global-distributor:update')
+  // @RequirePermissions('global-distributor:update')
   @HttpCode(HttpStatus.OK)
   @ApiOperation({ summary: 'بازیابی توزیع‌کننده غیرفعال‌شده' })
   restore(
@@ -176,7 +176,7 @@ export class GlobalDistributorsController {
   // ===========================================================================
   @Post('bulk-delete')
   @Roles('SUPER_ADMIN')
-  @RequirePermissions('global-distributor:delete')
+  // @RequirePermissions('global-distributor:delete')
   @HttpCode(HttpStatus.OK)
   @ApiOperation({ summary: 'غیرفعال‌سازی دسته‌ای (حداکثر ۵۰۰)' })
   bulkRemove(
@@ -191,7 +191,7 @@ export class GlobalDistributorsController {
 
   @Post('bulk-restore')
   @Roles('SUPER_ADMIN')
-  @RequirePermissions('global-distributor:update')
+  // @RequirePermissions('global-distributor:update')
   @HttpCode(HttpStatus.OK)
   @ApiOperation({ summary: 'بازیابی دسته‌ای (حداکثر ۵۰۰)' })
   bulkRestore(
@@ -209,7 +209,7 @@ export class GlobalDistributorsController {
   // ===========================================================================
   @Delete(':id/hard')
   @Roles('SUPER_ADMIN')
-  @RequirePermissions('global-distributor:hard-delete')
+  // @RequirePermissions('global-distributor:hard-delete')
   @ApiOperation({ summary: 'حذف فیزیکی (بدون وابستگی محصول)' })
   hardDelete(@Param('id', new ParseUUIDPipe()) id: string) {
     return this.service.hardDelete(id);

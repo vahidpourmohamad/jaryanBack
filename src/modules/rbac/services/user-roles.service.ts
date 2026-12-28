@@ -350,4 +350,38 @@ private async syncUserPermissions(
     }
     return saved;
   }
+  async getDistributorRoles(
+  userId: string,
+  distributorId: string,
+): Promise<string[]> {
+  const rows = await this.dataSource.query(
+    `SELECT r.name
+     FROM user_roles ur
+     JOIN roles r ON r.id = ur.role_id
+     WHERE ur.user_id = $1
+       AND ur.global_distributor_id = $2
+       AND ur.is_enabled = true
+       AND r.is_enabled = true`,
+    [userId, distributorId],
+  );
+  return rows.map((r: any) => r.name);
+}
+
+async getDistributorPermissions(
+  userId: string,
+  distributorId: string,
+): Promise<string[]> {
+  const rows = await this.dataSource.query(
+    `SELECT DISTINCT p.code
+     FROM user_roles ur
+     JOIN role_permissions rp ON rp.role_id = ur.role_id
+     JOIN permissions p ON p.id = rp.permission_id
+     WHERE ur.user_id = $1
+       AND ur.global_distributor_id = $2
+       AND ur.is_enabled = true
+       AND p.is_enabled = true`,
+    [userId, distributorId],
+  );
+  return rows.map((r: any) => r.code);
+}
 }

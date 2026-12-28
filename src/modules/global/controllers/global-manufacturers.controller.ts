@@ -54,7 +54,7 @@ export class GlobalManufacturersController {
    */
   @Post()
   @Roles('ADMIN', 'SUPER_ADMIN')
-  @RequirePermissions('global-manufacturer:create')
+  // @RequirePermissions('global-manufacturer:create')
   @ApiOperation({ summary: 'ایجاد تولیدکننده جدید' })
   @ApiResponse({ status: 201, description: 'تولیدکننده ایجاد شد' })
   @ApiResponse({ status: 409, description: 'کد یا شناسه ملی تکراری' })
@@ -77,7 +77,7 @@ export class GlobalManufacturersController {
    */
   @Post('filter')
   @Roles('ADMIN', 'SUPER_ADMIN', 'ACCOUNTANT', 'CASHIER', 'STORE_KEEPER')
-  @RequirePermissions('global-manufacturer:view')
+  // @RequirePermissions('global-manufacturer:view')
   @HttpCode(HttpStatus.OK)
   @ApiOperation({ summary: 'لیست تولیدکنندگان با فیلتر و صفحه‌بندی' })
   @ApiResponse({ status: 200, description: 'لیست صفحه‌بندی‌شده' })
@@ -94,7 +94,7 @@ export class GlobalManufacturersController {
    */
   @Get('search')
   @Roles('ADMIN', 'SUPER_ADMIN', 'ACCOUNTANT', 'CASHIER', 'STORE_KEEPER')
-  @RequirePermissions('global-manufacturer:view')
+  // @RequirePermissions('global-manufacturer:view')
   @ApiOperation({ summary: 'جستجوی سبک تولیدکنندگان (برای autocomplete)' })
   @ApiQuery({ name: 'q', required: false, description: 'عبارت جستجو' })
   @ApiQuery({ name: 'limit', required: false, description: 'حداکثر ۱۰۰' })
@@ -115,7 +115,7 @@ export class GlobalManufacturersController {
    */
   @Get('by-code/:code')
   @Roles('ADMIN', 'SUPER_ADMIN', 'ACCOUNTANT', 'CASHIER', 'STORE_KEEPER')
-  @RequirePermissions('global-manufacturer:view')
+  // @RequirePermissions('global-manufacturer:view')
   @ApiOperation({ summary: 'دریافت تولیدکننده با کد' })
   @ApiParam({ name: 'code', description: 'کد یکتای تولیدکننده' })
   async findByCode(@Param('code') code: string) {
@@ -136,7 +136,7 @@ export class GlobalManufacturersController {
    */
   @Get(':id/stats')
   @Roles('ADMIN', 'SUPER_ADMIN', 'ACCOUNTANT')
-  @RequirePermissions('global-manufacturer:view')
+  // @RequirePermissions('global-manufacturer:view')
   @ApiOperation({ summary: 'آمار محصولات تولیدکننده' })
   @ApiParam({ name: 'id', description: 'شناسه تولیدکننده' })
   getStats(@Param('id', new ParseUUIDPipe()) id: string) {
@@ -152,7 +152,7 @@ export class GlobalManufacturersController {
    */
   @Get(':id')
   @Roles('ADMIN', 'SUPER_ADMIN', 'ACCOUNTANT', 'CASHIER', 'STORE_KEEPER')
-  @RequirePermissions('global-manufacturer:view')
+  // @RequirePermissions('global-manufacturer:view')
   @ApiOperation({ summary: 'دریافت تولیدکننده با شناسه' })
   @ApiParam({ name: 'id', description: 'شناسه تولیدکننده' })
   @ApiResponse({ status: 404, description: 'تولیدکننده یافت نشد' })
@@ -169,7 +169,7 @@ export class GlobalManufacturersController {
    */
   @Patch(':id')
   @Roles('ADMIN', 'SUPER_ADMIN')
-  @RequirePermissions('global-manufacturer:update')
+  // @RequirePermissions('global-manufacturer:update')
   @ApiOperation({ summary: 'ویرایش تولیدکننده' })
   @ApiParam({ name: 'id', description: 'شناسه تولیدکننده' })
   update(
@@ -191,7 +191,7 @@ export class GlobalManufacturersController {
    */
   @Delete(':id')
   @Roles('ADMIN', 'SUPER_ADMIN')
-  @RequirePermissions('global-manufacturer:delete')
+  // @RequirePermissions('global-manufacturer:delete')
   @ApiOperation({ summary: 'غیرفعال‌سازی تولیدکننده (soft delete)' })
   @ApiParam({ name: 'id', description: 'شناسه تولیدکننده' })
   @ApiQuery({ name: 'force', required: false, type: Boolean })
@@ -213,7 +213,7 @@ export class GlobalManufacturersController {
    */
   @Post(':id/restore')
   @Roles('ADMIN', 'SUPER_ADMIN')
-  @RequirePermissions('global-manufacturer:update')
+  // @RequirePermissions('global-manufacturer:update')
   @HttpCode(HttpStatus.OK)
   @ApiOperation({ summary: 'بازیابی تولیدکننده' })
   @ApiParam({ name: 'id', description: 'شناسه تولیدکننده' })
@@ -233,7 +233,7 @@ export class GlobalManufacturersController {
    */
   @Post('bulk-delete')
   @Roles('ADMIN', 'SUPER_ADMIN')
-  @RequirePermissions('global-manufacturer:delete')
+  // @RequirePermissions('global-manufacturer:delete')
   @HttpCode(HttpStatus.OK)
   @ApiOperation({ summary: 'غیرفعال‌سازی دسته‌ای (حداکثر ۵۰۰ رکورد)' })
   bulkRemove(
@@ -255,7 +255,7 @@ export class GlobalManufacturersController {
    */
   @Post('bulk-restore')
   @Roles('ADMIN', 'SUPER_ADMIN')
-  @RequirePermissions('global-manufacturer:update')
+  // @RequirePermissions('global-manufacturer:update')
   @HttpCode(HttpStatus.OK)
   @ApiOperation({ summary: 'بازیابی دسته‌ای (حداکثر ۵۰۰ رکورد)' })
   bulkRestore(
@@ -279,7 +279,7 @@ export class GlobalManufacturersController {
    */
   @Delete(':id/hard')
   @Roles('SUPER_ADMIN')
-  @RequirePermissions('global-manufacturer:hard-delete')
+  // @RequirePermissions('global-manufacturer:hard-delete')
   @ApiOperation({ summary: 'حذف فیزیکی (فقط SUPER_ADMIN، بدون وابستگی محصول)' })
   @ApiParam({ name: 'id', description: 'شناسه تولیدکننده' })
   hardDelete(@Param('id', new ParseUUIDPipe()) id: string) {

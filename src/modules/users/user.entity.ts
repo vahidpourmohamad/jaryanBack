@@ -34,6 +34,13 @@ export class User {
 
   @Column({ nullable: true })
   notes: string;
+  // در کلاس User، بعد از notes اضافه کن:
+
+@Column({ name: 'user_type', type: 'varchar', length: 20, default: 'company' })
+user_type: 'company' | 'distributor' | 'platform_admin';
+
+@Column({ name: 'global_distributor_id', type: 'uuid', nullable: true })
+global_distributor_id: string;
 
   @OneToMany('UserRole', 'user')
   userRoles: any[];

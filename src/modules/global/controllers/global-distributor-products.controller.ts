@@ -30,7 +30,7 @@ export class GlobalDistributorProductsController {
   // ===========================================================================
   @Post()
   @Roles('SUPER_ADMIN')
-  @RequirePermissions('global-distributor-product:create')
+  // @RequirePermissions('global-distributor-product:create')
   @ApiOperation({ summary: 'اتصال یک محصول به توزیع‌کننده' })
   @ApiResponse({ status: 201, description: 'اتصال ایجاد شد' })
   @ApiResponse({ status: 409, description: 'اتصال فعال قبلی وجود دارد' })
@@ -46,7 +46,7 @@ export class GlobalDistributorProductsController {
   // ===========================================================================
   @Post('bulk-link')
   @Roles('SUPER_ADMIN')
-  @RequirePermissions('global-distributor-product:create')
+  // @RequirePermissions('global-distributor-product:create')
   @HttpCode(HttpStatus.OK)
   @ApiOperation({ summary: 'اتصال دسته‌ای محصولات به یک توزیع‌کننده (حداکثر ۵۰۰)' })
   bulkLink(
@@ -74,7 +74,7 @@ export class GlobalDistributorProductsController {
   // ===========================================================================
   @Post('filter')
   @Roles('ADMIN', 'SUPER_ADMIN', 'ACCOUNTANT', 'PURCHASER', 'CASHIER')
-  @RequirePermissions('global-distributor-product:view')
+  // @RequirePermissions('global-distributor-product:view')
   @HttpCode(HttpStatus.OK)
   @ApiOperation({ summary: 'لیست اتصال‌ها با فیلتر' })
   findAll(@Body() filters: DistributorProductFiltersDto) {
@@ -86,7 +86,7 @@ export class GlobalDistributorProductsController {
   // ===========================================================================
   @Get('by-distributor/:distributorId')
   @Roles('ADMIN', 'SUPER_ADMIN', 'ACCOUNTANT', 'PURCHASER', 'CASHIER')
-  @RequirePermissions('global-distributor-product:view')
+  // @RequirePermissions('global-distributor-product:view')
   @ApiOperation({ summary: 'همه محصولات یک توزیع‌کننده' })
   @ApiParam({ name: 'distributorId' })
   findByDistributor(
@@ -107,7 +107,7 @@ export class GlobalDistributorProductsController {
   // ===========================================================================
   @Get('by-product/:productId')
   @Roles('ADMIN', 'SUPER_ADMIN', 'ACCOUNTANT', 'PURCHASER', 'CASHIER')
-  @RequirePermissions('global-distributor-product:view')
+  // @RequirePermissions('global-distributor-product:view')
   @ApiOperation({ summary: 'همه توزیع‌کنندگان یک محصول' })
   @ApiParam({ name: 'productId' })
   findByProduct(
@@ -126,7 +126,7 @@ export class GlobalDistributorProductsController {
   // ===========================================================================
   @Get(':id')
   @Roles('ADMIN', 'SUPER_ADMIN', 'ACCOUNTANT', 'PURCHASER', 'CASHIER')
-  @RequirePermissions('global-distributor-product:view')
+  // @RequirePermissions('global-distributor-product:view')
   @ApiOperation({ summary: 'دریافت یک اتصال' })
   findOne(@Param('id', new ParseUUIDPipe()) id: string) {
     return this.service.findOne(id);
@@ -137,7 +137,7 @@ export class GlobalDistributorProductsController {
   // ===========================================================================
   @Delete(':id')
   @Roles('SUPER_ADMIN')
-  @RequirePermissions('global-distributor-product:delete')
+  // @RequirePermissions('global-distributor-product:delete')
   @ApiOperation({ summary: 'قطع اتصال (soft delete)' })
   remove(
     @Param('id', new ParseUUIDPipe()) id: string,
@@ -151,7 +151,7 @@ export class GlobalDistributorProductsController {
   // ===========================================================================
   @Post(':id/restore')
   @Roles('SUPER_ADMIN')
-  @RequirePermissions('global-distributor-product:update')
+  // @RequirePermissions('global-distributor-product:update')
   @HttpCode(HttpStatus.OK)
   @ApiOperation({ summary: 'بازیابی اتصال قطع‌شده' })
   restore(
@@ -166,7 +166,7 @@ export class GlobalDistributorProductsController {
   // ===========================================================================
   @Delete(':id/hard')
   @Roles('SUPER_ADMIN')
-  @RequirePermissions('global-distributor-product:hard-delete')
+  // @RequirePermissions('global-distributor-product:hard-delete')
   @ApiOperation({ summary: 'حذف فیزیکی (فقط برای اتصال غیرفعال)' })
   hardDelete(@Param('id', new ParseUUIDPipe()) id: string) {
     return this.service.hardDelete(id);

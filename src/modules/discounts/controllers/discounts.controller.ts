@@ -18,6 +18,7 @@ import { CurrentUser } from '../../../common/decorators/current-user.decorator';
 import { CurrentCompany } from '../../../common/decorators/company.decorator';
 import { Roles } from '../../../common/decorators/roles.decorator';
 import { RequirePermissions } from '../../../common/decorators/permissions.decorator';
+import { LabelProductIdsDto } from '../dto/label-product-ids.dto';
 
 @ApiTags('Discounts (Admin)')
 @ApiBearerAuth()
@@ -220,4 +221,89 @@ export class DiscountsController {
   ) {
     return this.discountsService.getDailySavings(companyId, date);
   }
+  // این سه endpoint را به DiscountsController اضافه کنید
+
+// ═══════════════ جدول کامل تخفیف‌ها ═══════════════
+
+@Get('table')
+@Roles('ADMIN', 'MANAGER', 'ACCOUNTANT')
+@RequirePermissions('discount:view')
+@ApiOperation({
+  summary: 'جدول کامل تخفیف‌های فعلی + وضعیت چاپ لیبل',
+})
+@ApiQuery({
+  name: 'filter',
+  required: false,
+  enum: ['all', 'needs_print', 'promo', 'rolling', 'manual'],
+  description: 'فیلتر جدول',
+})
+@ApiQuery({
+  name: 'search',
+  required: false,
+  description: 'جستجو در نام کالا / SKU / بارکد',
+})
+@ApiQuery({
+  name: 'limit',
+  required: false,
+  type: Number,
+  description: 'حداکثر ۵۰۰ — پیش‌فرض ۲۰۰',
+})
+@ApiQuery({
+  name: 'offset',
+  required: false,
+  type: Number,
+  description: 'برای صفحه‌بندی',
+})
+getDiscountTable(
+  @CurrentCompany() companyId: string,
+  @Query('filter') filter?: string,
+  @Query('search') search?: string,
+  @Query('limit') limit?: string,
+  @Query('offset') offset?: string,
+) {
+  return this.discountsService.getDiscountProductsTable(companyId, {
+    filter: filter ?? 'all',
+    search,
+    limit: limit ? parseInt(limit, 10) || 200 : 200,
+    offset: offset ? parseInt(offset, 10) || 0 : 0,
+  });
+}
+
+// ═══════════════ علامت‌گذاری چاپ‌شده ═══════════════
+
+@Post('labels/mark-printed')
+@Roles('ADMIN', 'MANAGER', 'ACCOUNTANT', 'CASHIER')
+@RequirePermissions('discount:update')
+@ApiOperation({
+  summary:
+    'علامت‌گذاری لیبل‌ها به‌عنوان «چاپ‌شده» — بعد از اینکه فروشگاه‌دار لیبل را چاپ کرد',
+})
+@ApiResponse({ status: 200, description: 'تعداد علامت‌خورده برگردانده می‌شود' })
+markLabelsPrinted(
+  @Body() dto: LabelProductIdsDto,
+  @CurrentCompany() companyId: string,
+  @CurrentUser('id') userId: string,
+) {
+  return this.discountsService.markLabelsPrinted(
+    companyId,
+    dto.product_ids,
+    userId,
+  );
+}
+
+// ═══════════════ پاک کردن علامت چاپ ═══════════════
+
+@Post('labels/clear')
+@Roles('ADMIN', 'MANAGER', 'ACCOUNTANT', 'CASHIER')
+@RequirePermissions('discount:update')
+@ApiOperation({
+  summary:
+    'پاک کردن علامت چاپ — وقتی فروشگاه‌دار لیبل را از قفسه برداشت یا می‌خواهد دوباره چاپ کند',
+})
+clearLabels(
+  @Body() dto: LabelProductIdsDto,
+  @CurrentCompany() companyId: string,
+) {
+  return this.discountsService.clearLabelPrints(companyId, dto.product_ids);
+}
 }

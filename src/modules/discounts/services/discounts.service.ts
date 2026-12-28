@@ -245,4 +245,64 @@ export class DiscountsService {
       [companyId, date ?? null],
     );
   }
+  async getDiscountProductsTable(
+  companyId: string,
+  opts: {
+    filter: string;
+    search?: string;
+    limit: number;
+    offset: number;
+  },
+) {
+  const allowedFilters = ['all', 'needs_print', 'promo', 'rolling', 'manual'];
+  const filter = allowedFilters.includes(opts.filter) ? opts.filter : 'all';
+  const limit = Math.max(1, Math.min(opts.limit, 500));
+  const offset = Math.max(0, opts.offset);
+  const search =
+    opts.search && opts.search.trim().length > 0 ? opts.search.trim() : null;
+
+  const rows = await this.dataSource.query(
+    `SELECT public.get_discount_products_table($1, $2, $3, $4, $5) AS result`,
+    [companyId, filter, search, limit, offset],
+  );
+  return (
+    rows[0]?.result ?? {
+      success: false,
+      summary: {
+        total_discounted: 0,
+        needs_print_count: 0,
+        by_mode: {},
+        pending_removal_count: 0,
+      },
+      items: [],
+      pending_removal_items: [],
+    }
+  );
+}
+
+// ═══════════════ علامت‌گذاری چاپ‌شده ═══════════════
+
+async markLabelsPrinted(
+  companyId: string,
+  productIds: string[],
+  userId: string,
+) {
+  const rows = await this.dataSource.query(
+    `SELECT public.mark_discount_labels_printed($1, $2::uuid[], $3) AS result`,
+    [companyId, productIds, userId],
+  );
+  const result = rows[0]?.result;
+  return this.assertSuccess(result, 'علامت‌گذاری چاپ انجام نشد');
+}
+
+// ═══════════════ پاک کردن علامت چاپ ═══════════════
+
+async clearLabelPrints(companyId: string, productIds: string[]) {
+  const rows = await this.dataSource.query(
+    `SELECT public.clear_discount_label_print($1, $2::uuid[]) AS result`,
+    [companyId, productIds],
+  );
+  const result = rows[0]?.result;
+  return this.assertSuccess(result, 'پاک کردن علامت چاپ انجام نشد');
+}
 }

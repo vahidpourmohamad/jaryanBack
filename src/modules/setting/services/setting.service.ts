@@ -59,6 +59,7 @@ export class SettingsService {
     companyId: string,
     filters?: {  key?: string },
   ): Promise<Setting[]> {
+
     const where: any = { company_id: companyId };
   
     if (filters?.key) where.key = filters.key;
