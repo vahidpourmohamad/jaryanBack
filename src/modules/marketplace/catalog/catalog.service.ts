@@ -105,7 +105,7 @@ export class CatalogService {
               default_min_order_amount,
               min_order_qty, max_order_qty, pack_size,
               lead_time_days, stock_status, available_qty, notes,
-              rank_score, sponsor_priority, is_sponsored
+              rank_score, sponsor_priority, is_sponsored,global_product_id
        FROM v_distributor_catalog
        WHERE global_product_id = $1
        ORDER BY is_sponsored DESC,

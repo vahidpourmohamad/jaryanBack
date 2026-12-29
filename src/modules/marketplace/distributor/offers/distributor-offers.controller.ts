@@ -33,6 +33,20 @@ export class DistributorOffersController {
     );
   }
 
+ @Get(':offerId')
+  @Roles('DISTRIBUTOR_ADMIN', 'DISTRIBUTOR_VIEWER')
+  // @RequirePermissions('distributor_offer:view')
+  @ApiOperation({ summary: 'دریافت اطلاعات یک پیشنهاد' })
+  @ApiResponse({ status: 200, description: 'اطلاعات پیشنهاد دریافت شد' })
+  @ApiQuery({ name: 'offerId', required: true })
+  getOneOffer(
+    @Param('offerId') offerId: string,
+  ) {
+    return this.service.getOneOffer(offerId);
+  }
+
+
+
   @Put(':globalProductId')
   @Roles('DISTRIBUTOR_ADMIN')
   // @RequirePermissions('distributor_offer:update')

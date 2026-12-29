@@ -6,6 +6,22 @@ import { UpsertOfferDto } from './dto/upsert-offer.dto';
 export class DistributorOffersService {
   constructor(private readonly dataSource: DataSource) {}
 
+async getOneOffer(offerId: string) {
+
+    const items = await this.dataSource.query(
+      `SELECT o.*, gp.name AS product_name, gp.name_en AS product_name_en,
+              gp.main_image_url, gp.gs1_barcode, gp.national_barcode, gp.base_unit
+       FROM global_distributor_product_offers o
+       JOIN global_products gp ON gp.id = o.global_product_id
+       WHERE o.id = $1
+       ORDER BY o.updated_at DESC`,
+      [offerId],
+    );
+
+   
+    return { items };
+  }
+
   async list(distributorId: string, page = 1, limit = 20, search?: string) {
     const offset = (page - 1) * limit;
     const params: any[] = [distributorId];
